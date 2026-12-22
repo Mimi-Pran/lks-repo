@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Halaman Sederhana</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 420px;
+      margin: 48px auto;
+      padding: 0 16px;
+      background: #f3f6f8;
+      color: #17212b;
+    }
+    input, button {
+      font: inherit;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #9aa8b5;
+    }
+    input { width: 100%; box-sizing: border-box; margin: 6px 0 12px; }
+    button { background: #14558f; color: white; border: 0; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Halo!</h1>
+  <label for="nama">Masukkan nama kamu</label>
+  <input id="nama" type="text">
+  <button id="tombol">Sapa saya</button>
+  <p id="hasil" aria-live="polite"></p>
+
+  <script>
+    const nama = document.getElementById("nama");
+    const hasil = document.getElementById("hasil");
+
+    function sapa() {
+      const isi = nama.value.trim();
+      hasil.textContent = isi
+        ? `Selamat datang, ${isi}!`
+        : "Isi nama dulu ya.";
+    }
+
+    document.getElementById("tombol").addEventListener("click", sapa);
+    nama.addEventListener("keydown", e => { if (e.key === "Enter") sapa(); });
+  </script>
+</body>
+</html>
